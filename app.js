@@ -59,7 +59,7 @@ As you watch the planets revolve, you can clearly compare their orbital speeds a
 • Axial Tilts &amp; Retrograde Spin: Each planet spins on its own tilted axis—from Earth’s 23.4° tilt to Uranus rolling nearly on its side at 97.8°—while Venus and Uranus spin backward (retrograde) compared to the other planets.
 How to Explore the VR Experience
 Simply put on your VR headset and look around freely in full 360°. The simulation runs continuously at a clear, easy-to-follow pace so you can observe the tilted orbital planes, compare the revolution speeds of inner and outer planets, and watch each planet rotate on its own axis from any angle.</description>
-      <link>https://launch.playcanvas.com/2704267?debug=true</link>
+      <link>https://launch.playcanvas.com/2653171?debug=true</link>
     </project>
     <project id="proj-4" theme="3">
       <title>Geo Stationary satellite demonstration</title>
