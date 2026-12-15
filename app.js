@@ -44,7 +44,7 @@ The Science Behind Planetary Orbits
 About 4.5 billion years ago, our Solar System formed from a giant, spinning cloud of gas and dust that flattened into a disk around the young Sun. Because the planets formed inside this disk, all eight major planets orbit the Sun in the same direction and nearly along the same flat plane (known as the ecliptic plane), with only slight orbital tilts—such as Mercury at 7.0° and Venus at 3.39°. In contrast, distant dwarf planets like Pluto orbit at a steep 17.2° inclination, cutting noticeably above and below the main planetary disk.
 As you watch the planets revolve, you can clearly compare their orbital speeds and axial rotations:
 • Inner vs. Outer Speeds: Planets closer to the Sun experience stronger gravity and move much faster along their paths—with Mercury racing around the Sun—while outer giants like Jupiter, Saturn, Uranus, and Neptune travel at a slower, majestic pace.
-• Axial Tilts & Retrograde Spin: Each planet spins on its own tilted axis—from Earth’s 23.4° tilt to Uranus rolling nearly on its side at 97.8°—while Venus and Uranus spin backward (retrograde) compared to the other planets.
+• Axial Tilts &amp; Retrograde Spin: Each planet spins on its own tilted axis—from Earth’s 23.4° tilt to Uranus rolling nearly on its side at 97.8°—while Venus and Uranus spin backward (retrograde) compared to the other planets.
 How to Explore the VR Experience
 Simply put on your VR headset and look around freely in full 360°. The simulation runs continuously at a clear, easy-to-follow pace so you can observe the tilted orbital planes, compare the revolution speeds of inner and outer planets, and watch each planet rotate on its own axis from any angle.</description>
       <link>https://launch.playcanvas.com/2704267?debug=true</link>
@@ -56,7 +56,7 @@ The Science Behind Planetary Orbits
 About 4.5 billion years ago, our Solar System formed from a giant, spinning cloud of gas and dust that flattened into a disk around the young Sun. Because the planets formed inside this disk, all eight major planets orbit the Sun in the same direction and nearly along the same flat plane (known as the ecliptic plane), with only slight orbital tilts—such as Mercury at 7.0° and Venus at 3.39°. In contrast, distant dwarf planets like Pluto orbit at a steep 17.2° inclination, cutting noticeably above and below the main planetary disk.
 As you watch the planets revolve, you can clearly compare their orbital speeds and axial rotations:
 • Inner vs. Outer Speeds: Planets closer to the Sun experience stronger gravity and move much faster along their paths—with Mercury racing around the Sun—while outer giants like Jupiter, Saturn, Uranus, and Neptune travel at a slower, majestic pace.
-• Axial Tilts & Retrograde Spin: Each planet spins on its own tilted axis—from Earth’s 23.4° tilt to Uranus rolling nearly on its side at 97.8°—while Venus and Uranus spin backward (retrograde) compared to the other planets.
+• Axial Tilts &amp; Retrograde Spin: Each planet spins on its own tilted axis—from Earth’s 23.4° tilt to Uranus rolling nearly on its side at 97.8°—while Venus and Uranus spin backward (retrograde) compared to the other planets.
 How to Explore the VR Experience
 Simply put on your VR headset and look around freely in full 360°. The simulation runs continuously at a clear, easy-to-follow pace so you can observe the tilted orbital planes, compare the revolution speeds of inner and outer planets, and watch each planet rotate on its own axis from any angle.</description>
       <link>https://launch.playcanvas.com/2704267?debug=true</link>
@@ -120,7 +120,20 @@ function getXmlDocument() {
     localStorage.setItem(STORAGE_KEY, xmlString);
   }
   const parser = new DOMParser();
-  return parser.parseFromString(xmlString, 'application/xml');
+  let xmlDoc = parser.parseFromString(xmlString, 'application/xml');
+
+  const hasParserError = xmlDoc.getElementsByTagName('parsererror').length > 0;
+  const hasExpectedRoots =
+    xmlDoc.getElementsByTagName('projects').length > 0 &&
+    xmlDoc.getElementsByTagName('developers').length > 0;
+
+  if (hasParserError || !hasExpectedRoots) {
+    xmlString = DEFAULT_XML;
+    localStorage.setItem(STORAGE_KEY, xmlString);
+    xmlDoc = parser.parseFromString(xmlString, 'application/xml');
+  }
+
+  return xmlDoc;
 }
 
 // Serialize XML DOM Document back into storage
